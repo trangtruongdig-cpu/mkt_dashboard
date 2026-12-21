@@ -51,13 +51,13 @@ export default async function TrangKenh() {
         </p>
         <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <Link
-            className="text-series-1 underline underline-offset-2"
+            className="text-brand-ink underline underline-offset-2"
             href="/muc-tieu"
           >
             → Chuỗi suy diễn mục tiêu
           </Link>
           <Link
-            className="text-series-1 underline underline-offset-2"
+            className="text-brand-ink underline underline-offset-2"
             href="/lang-nghe"
           >
             → Đọc từng ý kiến của người ngoài

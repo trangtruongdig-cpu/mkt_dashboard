@@ -33,7 +33,7 @@ export function InfoHint({
     <details className={`relative inline-block shrink-0 ${className}`}>
       <summary
         aria-label={label}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-inset hover:text-series-1 focus-visible:ring-2 focus-visible:ring-series-1/50 focus-visible:outline-none"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-inset hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-brand-line focus-visible:outline-none"
       >
         <IconInfo className="h-3.5 w-3.5" />
       </summary>

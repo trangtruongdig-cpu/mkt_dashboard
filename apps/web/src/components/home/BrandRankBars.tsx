@@ -61,7 +61,7 @@ export function BrandRankBars({ rows }: BrandRankBarsProps) {
                 style={{
                   width: `${(row.sharePct / max) * 100}%`,
                   backgroundColor: row.brand.isUs
-                    ? "var(--series-1)"
+                    ? "var(--series-us)"
                     : "var(--series-context)",
                   opacity: row.brand.isUs ? 1 : 0.5,
                 }}

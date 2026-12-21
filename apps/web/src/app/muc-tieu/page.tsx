@@ -54,11 +54,11 @@ export default async function TrangMucTieu() {
         <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {/* Nhãn cũ ghi "hiệu quả theo kênh" nhưng href trỏ về "/" — trang chủ là bản
               đồ mục tiêu, hiệu quả theo kênh nằm ở /kenh. */}
-          <Link className="text-series-1 underline underline-offset-2" href="/kenh">
+          <Link className="text-brand-ink underline underline-offset-2" href="/kenh">
             → Xem dashboard hiệu quả theo kênh
           </Link>
           <Link
-            className="text-series-1 underline underline-offset-2"
+            className="text-brand-ink underline underline-offset-2"
             href="/muc-tieu/sua"
           >
             → Sửa mức cần đạt

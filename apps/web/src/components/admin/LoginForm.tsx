@@ -42,7 +42,7 @@ export function LoginForm() {
         autoComplete="username"
         value={username}
         onChange={(e) => setUsername(e.target.value)}
-        className="mt-1 w-full rounded-lg border border-hairline bg-surface-inset px-3 py-2 text-sm text-ink outline-none focus:border-[var(--series-1)]"
+        className="mt-1 w-full rounded-lg border border-hairline bg-surface-inset px-3 py-2 text-sm text-ink outline-none focus:border-[var(--brand-line)]"
         required
       />
 
@@ -59,7 +59,7 @@ export function LoginForm() {
         autoComplete="current-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="mt-1 w-full rounded-lg border border-hairline bg-surface-inset px-3 py-2 text-sm text-ink outline-none focus:border-[var(--series-1)]"
+        className="mt-1 w-full rounded-lg border border-hairline bg-surface-inset px-3 py-2 text-sm text-ink outline-none focus:border-[var(--brand-line)]"
         required
       />
 
@@ -75,7 +75,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={dangGui || !username.trim() || !password}
-        className="mt-5 w-full rounded-lg bg-[var(--series-1)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="mt-5 w-full rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
       >
         {dangGui ? "Đang kiểm tra…" : "Đăng nhập"}
       </button>

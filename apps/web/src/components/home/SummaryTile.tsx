@@ -41,7 +41,7 @@ export function SummaryTile({
   return (
     <article
       className={`flex flex-col rounded-xl border bg-surface p-4 shadow-sm ${
-        accent ? "border-series-1/40 ring-1 ring-series-1/15" : "border-hairline"
+        accent ? "border-brand-line/40 ring-1 ring-brand-line/15" : "border-hairline"
       }`}
     >
       {/* Hàng hình chỉ tồn tại khi CÓ hình. Dựng nó rỗng chỉ để giữ chỗ nút (i) sẽ
@@ -51,7 +51,7 @@ export function SummaryTile({
           <span
             className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
               accent
-                ? "bg-series-1/10 text-series-1"
+                ? "bg-brand-line/10 text-brand-ink"
                 : "bg-surface-inset text-ink-secondary"
             }`}
           >

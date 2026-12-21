@@ -75,7 +75,7 @@ export function SourceTable({ sources, dangBanRon }: Props) {
                     onChange={(e) =>
                       sua.mutate({ id: s.id, patch: { enabled: e.target.checked } })
                     }
-                    className="size-4 accent-[var(--series-1)]"
+                    className="size-4 accent-[var(--brand-line)]"
                   />
                   {/* Không chỉ dùng màu để phân biệt: luôn có nhãn chữ đi kèm. */}
                   <span className={s.enabled ? "text-xs text-ink" : "text-xs text-ink-muted"}>

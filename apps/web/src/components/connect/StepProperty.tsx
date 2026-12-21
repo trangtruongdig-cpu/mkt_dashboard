@@ -101,7 +101,7 @@ export function StepProperty({ onSelected }: StepPropertyProps) {
         disabled={!chon || dangLuu}
         onClick={() => void luu()}
         className="w-full rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-40"
-        style={{ background: "var(--series-1)" }}
+        style={{ background: "var(--brand)" }}
       >
         {dangLuu ? "Đang lưu…" : "Chọn property này"}
       </button>

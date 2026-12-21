@@ -73,7 +73,7 @@ export function StepSync({ status }: StepSyncProps) {
         disabled={dangChay}
         onClick={() => void chay()}
         className="w-full rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-40"
-        style={{ background: "var(--series-1)" }}
+        style={{ background: "var(--brand)" }}
       >
         {dangChay ? "Đang đồng bộ…" : "Đồng bộ dữ liệu từ Google Analytics"}
       </button>

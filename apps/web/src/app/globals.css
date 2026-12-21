@@ -27,6 +27,32 @@
   --baseline: #c3c8d0;
   --hairline: rgb(15 18 22 / 0.1);
 
+  /*
+   * Màu nhận diện PTIT — đỏ lấy từ logo Học viện (hinh/brand/ptit-logo-ngang.png).
+   * Chưa có bộ nhận diện chính thức bằng văn bản; khi Học viện ban hành, thay ba mã
+   * dưới đây và để nguyên mọi chỗ khác.
+   *
+   * --brand      NỀN ĐẶC: nút, ô logo. Chữ trắng trên nền này đạt 5,7:1.
+   * --brand-line nét, viền, vòng focus, nền tô nhạt. Tách khỏi --brand vì ở chế độ
+   *              tối nền nút phải giữ đỏ đậm (cho chữ trắng) còn nét phải sáng lên
+   *              (cho đủ 3:1 trên nền tối).
+   * --brand-ink  CHỮ màu thương hiệu (liên kết, nhãn). Đậm hơn --brand để chữ nhỏ
+   *              đạt AA trên cả --surface (6,8:1) lẫn --plane (6,1:1).
+   */
+  --brand: #c8201a;
+  --brand-ink: #b31b15;
+  --brand-line: #c8201a;
+  --on-brand: #ffffff;
+
+  /*
+   * Học viện trên biểu đồ đối sánh — đúng MỘT chuỗi mang đỏ thương hiệu, năm trường
+   * còn lại lùi về --series-context. KHÔNG dùng cho dữ liệu chung: đỏ đã nghĩa là
+   * "xấu" ở --status-bad, nên tô cả thanh tiến độ hay biểu đồ kênh bằng đỏ sẽ đọc
+   * thành báo động. Đã kiểm bằng dataviz validate_palette.js cùng --series-context:
+   * tách biệt mù màu ΔE ≥ 12, tương phản ≥ 3:1 ở cả hai chế độ.
+   */
+  --series-us: #c8201a;
+
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
@@ -70,6 +96,13 @@
     --baseline: #3a3f45;
     --hairline: rgb(255 255 255 / 0.1);
 
+    /* Nền nút giữ đỏ đậm cho chữ trắng; nét và chữ sáng lên để nổi trên nền tối. */
+    --brand: #c8201a;
+    --brand-ink: #ff8a7e;
+    --brand-line: #ec4b3f;
+    --on-brand: #ffffff;
+
+    --series-us: #ec4b3f;
     --series-1: #3987e5;
     --series-2: #d95926;
     --series-3: #199e70;
@@ -99,6 +132,12 @@
   --color-grid: var(--grid);
   --color-baseline: var(--baseline);
   --color-hairline: var(--hairline);
+
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-line: var(--brand-line);
+  --color-series-us: var(--series-us);
+  --color-on-brand: var(--on-brand);
 
   --color-series-1: var(--series-1);
   --color-series-2: var(--series-2);

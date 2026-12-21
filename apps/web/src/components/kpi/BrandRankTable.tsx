@@ -40,7 +40,7 @@ export function BrandRankTable({ data }: BrandRankTableProps) {
             <tr
               key={row.brand.key}
               className={`border-b border-hairline last:border-b-0 ${
-                row.brand.isUs ? "bg-series-1/5" : ""
+                row.brand.isUs ? "bg-series-us/5" : ""
               }`}
             >
               <td className="py-2 pr-3 text-ink-muted tabular-nums">

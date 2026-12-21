@@ -91,7 +91,7 @@ export function StepClient({ redirectUri, onSave, dangLuu }: StepClientProps) {
         }}
         className="rounded-xl border border-dashed p-6 text-center transition-colors"
         style={{
-          borderColor: dangKeo ? "var(--series-1)" : "var(--baseline)",
+          borderColor: dangKeo ? "var(--brand-line)" : "var(--baseline)",
           background: dangKeo ? "var(--plane)" : "transparent",
         }}
       >
@@ -103,7 +103,7 @@ export function StepClient({ redirectUri, onSave, dangLuu }: StepClientProps) {
           onClick={() => inputFile.current?.click()}
           disabled={dangLuu}
           className="mt-3 rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
-          style={{ background: "var(--series-1)" }}
+          style={{ background: "var(--brand)" }}
         >
           {dangLuu ? "Đang kiểm tra…" : "Chọn file…"}
         </button>
@@ -153,7 +153,7 @@ export function StepClient({ redirectUri, onSave, dangLuu }: StepClientProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-hairline underline-offset-2"
-                style={{ color: "var(--series-1)" }}
+                style={{ color: "var(--brand-ink)" }}
               >
                 Analytics Admin API
               </a>
@@ -246,7 +246,7 @@ function Buoc({
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium underline decoration-hairline underline-offset-2"
-          style={{ color: "var(--series-1)" }}
+          style={{ color: "var(--brand-ink)" }}
         >
           {nhan} ↗
         </a>{" "}

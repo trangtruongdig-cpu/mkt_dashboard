@@ -44,13 +44,13 @@ export function GrowthSourceStrip({
             key={source}
             className={`rounded-xl border bg-surface p-4 ${
               objective?.isFocus
-                ? "border-series-1/50 ring-1 ring-series-1/20"
+                ? "border-brand-line/50 ring-1 ring-brand-line/20"
                 : "border-hairline"
             }`}
           >
             <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
               {objective?.isFocus ? (
-                <span className="text-series-1" title="Trọng tâm kỳ này">
+                <span className="text-brand-ink" title="Trọng tâm kỳ này">
                   ★
                 </span>
               ) : null}

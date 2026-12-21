@@ -16,6 +16,7 @@ const TOKEN_NAMES = [
   "--grid",
   "--baseline",
   "--series-1",
+  "--series-us",
   "--series-2",
   "--series-3",
   "--series-context",

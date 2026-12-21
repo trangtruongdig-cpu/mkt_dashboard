@@ -25,7 +25,7 @@ export function ObjectiveTile({ objective, kpis }: ObjectiveTileProps) {
     <article
       className={`rounded-xl border bg-surface p-3.5 shadow-sm ${
         objective.isFocus
-          ? "border-series-1/40 ring-1 ring-series-1/15"
+          ? "border-brand-line/40 ring-1 ring-brand-line/15"
           : "border-hairline"
       }`}
     >
@@ -33,7 +33,7 @@ export function ObjectiveTile({ objective, kpis }: ObjectiveTileProps) {
         <span
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
             objective.isFocus
-              ? "bg-series-1/10 text-series-1"
+              ? "bg-brand-line/10 text-brand-ink"
               : "bg-surface-inset text-ink-secondary"
           }`}
         >
@@ -45,13 +45,13 @@ export function ObjectiveTile({ objective, kpis }: ObjectiveTileProps) {
             {glyph.label}
             {objective.isFocus ? (
               <IconStar
-                className="h-3 w-3 text-series-1"
+                className="h-3 w-3 text-brand-ink"
                 // Ngôi sao có nhãn chữ đi kèm ngay bên cạnh nên không cần lặp lại
                 // cho trình đọc màn hình.
               />
             ) : null}
             {objective.isFocus ? (
-              <span className="text-series-1 normal-case">Trọng tâm</span>
+              <span className="text-brand-ink normal-case">Trọng tâm</span>
             ) : null}
           </p>
           <h3

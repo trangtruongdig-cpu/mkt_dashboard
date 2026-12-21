@@ -84,7 +84,7 @@ export function BenchmarkRankChart({ dimension }: BenchmarkRankChartProps) {
             // Đúng một thanh mang màu nhấn. Năm thanh kia KHÔNG phải năm màu khác —
             // chúng là bối cảnh, nên dùng chung một màu xám.
             color: r.brand.isUs
-              ? tokens["--series-1"]
+              ? tokens["--series-us"]
               : tokens["--series-context"],
             borderRadius: [0, 4, 4, 0],
           },

@@ -111,7 +111,7 @@ export function CrawlerAdmin() {
           type="button"
           onClick={() => chayTatCa.mutate()}
           disabled={dangBanRon || chayTatCa.isPending}
-          className="rounded-lg bg-[var(--series-1)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {dangBanRon ? "Đang có lượt chạy…" : "Chạy ngay toàn bộ nguồn đang bật"}
         </button>

@@ -35,7 +35,7 @@ export function ObjectiveHeadCell({
     <div
       className={`h-full rounded-lg border p-3.5 ${
         objective.isFocus
-          ? "border-series-1/50 bg-series-1/5 ring-1 ring-series-1/20"
+          ? "border-brand-line/50 bg-brand-line/5 ring-1 ring-brand-line/20"
           : "border-hairline bg-surface"
       }`}
     >
@@ -46,7 +46,7 @@ export function ObjectiveHeadCell({
           </span>
         ) : null}
         {objective.isFocus ? (
-          <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-series-1 ring-1 ring-series-1/40">
+          <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-brand-ink ring-1 ring-brand-line/40">
             ★ Trọng tâm
           </span>
         ) : null}

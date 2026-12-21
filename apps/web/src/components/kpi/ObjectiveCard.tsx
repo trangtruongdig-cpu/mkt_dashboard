@@ -44,7 +44,7 @@ export function ObjectiveCard({
     <article
       className={`rounded-xl border bg-surface p-5 ${
         objective.isFocus
-          ? "border-series-1/50 ring-1 ring-series-1/20"
+          ? "border-brand-line/50 ring-1 ring-brand-line/20"
           : "border-hairline"
       }`}
     >
@@ -59,7 +59,7 @@ export function ObjectiveCard({
             </span>
           ) : null}
           {objective.isFocus ? (
-            <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-series-1 ring-1 ring-series-1/40">
+            <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-brand-ink ring-1 ring-brand-line/40">
               ★ Trọng tâm kỳ này
             </span>
           ) : null}

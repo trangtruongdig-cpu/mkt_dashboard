@@ -76,7 +76,7 @@ export function TopBar() {
         <Link className="flex min-w-0 items-center gap-2.5" href="/">
           <span
             aria-hidden="true"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-series-1 text-[9px] font-bold tracking-tight text-white"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-[9px] font-bold tracking-tight text-white"
           >
             PTIT
           </span>

@@ -246,7 +246,7 @@ export function TargetEditorList({ kpis, overrides }: TargetEditorListProps) {
                     disabled={form.note.trim().length === 0 || dangLuu === kpi.key}
                     onClick={() => void luu(kpi.key)}
                     className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
-                    style={{ background: "var(--series-1)" }}
+                    style={{ background: "var(--brand)" }}
                   >
                     {dangLuu === kpi.key ? "Đang lưu…" : "Lưu"}
                   </button>

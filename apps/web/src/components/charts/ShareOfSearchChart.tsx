@@ -81,16 +81,16 @@ export function ShareOfSearchChart({ data }: ShareOfSearchChartProps) {
               symbol: "circle" as const,
               symbolSize: 8,
               itemStyle: {
-                color: tokens["--series-1"],
+                color: tokens["--series-us"],
                 // Vòng 2px màu nền để điểm không dính vào đường khi chồng nhau.
                 borderColor: tokens["--surface"],
                 borderWidth: 2,
               },
-              lineStyle: { color: tokens["--series-1"], width: 2 },
+              lineStyle: { color: tokens["--series-us"], width: 2 },
               // Nhãn trực tiếp ở điểm cuối: không phải dò chú giải mới biết đường nào.
               endLabel: {
                 show: true,
-                color: tokens["--series-1"],
+                color: tokens["--series-us"],
                 fontSize: 11,
                 fontWeight: "bold" as const,
                 // Tính sẵn thay vì dùng callback: điểm cuối là cố định, không cần
@@ -114,7 +114,7 @@ export function ShareOfSearchChart({ data }: ShareOfSearchChartProps) {
           <span
             aria-hidden="true"
             className="inline-block h-0.5 w-4 rounded-full"
-            style={{ backgroundColor: "var(--series-1)" }}
+            style={{ backgroundColor: "var(--series-us)" }}
           />
           <span className="text-ink-secondary">Học viện</span>
         </li>

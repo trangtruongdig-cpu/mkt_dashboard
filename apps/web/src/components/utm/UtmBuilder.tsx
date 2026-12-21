@@ -178,7 +178,7 @@ export function UtmBuilder() {
               type="button"
               onClick={() => void chep()}
               className="mt-3 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{ background: "var(--series-1)" }}
+              style={{ background: "var(--brand)" }}
             >
               {daChep ? "Đã chép" : "Chép link"}
             </button>

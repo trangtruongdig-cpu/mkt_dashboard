@@ -65,7 +65,7 @@ function Chip({
       aria-current={dang_chon ? "true" : undefined}
       className={
         dang_chon
-          ? "rounded-full border border-series-1 bg-series-1/10 px-3 py-1 text-xs font-medium text-series-1"
+          ? "rounded-full border border-brand-line bg-brand-line/10 px-3 py-1 text-xs font-medium text-brand-ink"
           : "rounded-full border border-hairline px-3 py-1 text-xs text-ink-secondary hover:border-baseline hover:text-ink"
       }
     >
@@ -102,7 +102,7 @@ export default async function TrangLangNghe({ searchParams }: TrangProps) {
           Sắp theo mức ưu tiên đọc: ý kiến tiêu cực trước.
         </p>
         <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <Link className="text-series-1 underline underline-offset-2" href="/kenh">
+          <Link className="text-brand-ink underline underline-offset-2" href="/kenh">
             → Biểu đồ sắc thái theo tháng
           </Link>
         </nav>
