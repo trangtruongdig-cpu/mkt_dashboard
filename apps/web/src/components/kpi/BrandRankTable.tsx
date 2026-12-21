@@ -1,4 +1,4 @@
-import type { ShareOfSearchResponse } from "@ptit/shared";
+import { SHARE_MEASURES, type ShareOfSearchResponse } from "@ptit/shared";
 import { formatPercent } from "@/lib/format";
 
 interface BrandRankTableProps {
@@ -17,7 +17,7 @@ export function BrandRankTable({ data }: BrandRankTableProps) {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <caption className="sr-only">
-          Thị phần tìm kiếm tuần gần nhất theo trường, giảm dần
+          {SHARE_MEASURES[data.measure].label} tuần gần nhất theo trường, giảm dần
         </caption>
         <thead>
           <tr className="border-b border-hairline text-left text-xs text-ink-muted">

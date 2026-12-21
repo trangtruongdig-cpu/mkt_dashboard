@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AppSidebar } from "@/components/layout/AppSidebar";
 import { BrandFooter } from "@/components/layout/BrandFooter";
 import { TopBar } from "@/components/layout/TopBar";
 import "./globals.css";
@@ -41,10 +42,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi" className={`h-full antialiased ${beVietnamPro.variable}`}>
-      <body className="flex min-h-full flex-col">
-        <TopBar />
-        {children}
-        <BrandFooter />
+      <body className="flex min-h-full">
+        <AppSidebar />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <TopBar />
+          {children}
+          <BrandFooter />
+        </div>
       </body>
     </html>
   );

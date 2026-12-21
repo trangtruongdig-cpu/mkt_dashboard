@@ -38,7 +38,7 @@ export function Panel({
     <section
       className={`flex flex-col rounded-xl border border-hairline bg-surface shadow-sm ${className}`}
     >
-      <header className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hairline px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
           {Icon ? <Icon className="h-4 w-4 shrink-0 text-brand-ink" /> : null}
           <h2 className="truncate text-[13px] font-semibold text-ink">{title}</h2>

@@ -36,15 +36,17 @@ export class KpiController {
 
   @Get("share-of-search")
   @ApiOperation({
-    summary: "Thị phần tìm kiếm theo tuần",
+    summary: "Thị phần tìm kiếm hoặc thị phần chú ý theo tuần",
     description:
-      "Tỷ trọng mức độ quan tâm tìm kiếm của Học viện so với nhóm trường đối sánh, " +
-      "lấy từ Google Trends. Đây là tín hiệu sớm của kết quả tuyển sinh: nó biến động " +
-      "theo tuần trong khi số liệu nhập học mỗi năm mới công bố một lần.",
+      "Tỷ trọng của Học viện trong nhóm trường đối sánh, theo tuần. Trường `measure` cho " +
+      "biết chuỗi đang đo gì: `search` là thị phần tìm kiếm (Google Trends), `attention` " +
+      "là thị phần chú ý (lượt xem Wikipedia). Kho thật hiện chỉ có `attention` vì Google " +
+      "chặn Trends. Đây là tín hiệu sớm của kết quả tuyển sinh: nó biến động theo tuần " +
+      "trong khi số liệu nhập học mỗi năm mới công bố một lần.",
   })
   @ZodOkResponse(
     ShareOfSearchResponseSchema,
-    "Chuỗi thị phần tìm kiếm theo tuần và xếp hạng kỳ gần nhất",
+    "Chuỗi tỷ trọng theo tuần, khái niệm đang đo, và xếp hạng kỳ gần nhất",
   )
   getShareOfSearch(): Promise<ShareOfSearchResponse> {
     return this.kpiService.getShareOfSearch();

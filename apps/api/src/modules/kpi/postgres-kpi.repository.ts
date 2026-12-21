@@ -187,6 +187,8 @@ export class PostgresKpiRepository extends KpiRepository {
       weeks,
       series,
       latest,
+      // Số lượt xem Wikipedia là thị phần CHÚ Ý, không phải thị phần tìm kiếm.
+      measure: "attention",
       provenance: {
         label:
           "Wikimedia Pageviews API — lượt xem trang của nhóm trường đối sánh trên Wikipedia tiếng Việt, agent=user",

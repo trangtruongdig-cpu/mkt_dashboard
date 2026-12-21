@@ -2059,6 +2059,7 @@ export function buildDemoShareOfSearch(
     weeks,
     series,
     latest,
+    measure: "search",
     provenance: SOURCE_TRENDS,
   };
 }

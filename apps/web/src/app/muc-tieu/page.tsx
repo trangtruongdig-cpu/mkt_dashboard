@@ -1,4 +1,4 @@
-import { kpisByObjective, type Objective } from "@ptit/shared";
+import { kpisByObjective, SHARE_MEASURES, type Objective } from "@ptit/shared";
 import Link from "next/link";
 import { ShareOfSearchChart } from "@/components/charts/ShareOfSearchChart";
 import { BrandRankTable } from "@/components/kpi/BrandRankTable";
@@ -147,7 +147,7 @@ export default async function TrangMucTieu() {
                             {communication.key === OBJECTIVE_WITH_SEARCH_CHART ? (
                               <div className="mt-4 border-t border-hairline pt-4">
                                 <h4 className="text-xs font-semibold text-ink">
-                                  Thị phần tìm kiếm theo tuần
+                                  {SHARE_MEASURES[shareOfSearch.measure].label} theo tuần
                                 </h4>
                                 <p className="mt-0.5 mb-3 text-[11px] leading-snug text-ink-muted">
                                   Chi tiết đằng sau chỉ số của chính mục tiêu này.{" "}

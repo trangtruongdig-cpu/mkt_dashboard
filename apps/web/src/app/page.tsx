@@ -3,6 +3,7 @@ import {
   KpiStatusSchema,
   kpisByObjective,
   OBJECTIVE_TIER_LABELS,
+  SHARE_MEASURES,
   ObjectiveTierSchema,
   type ObjectiveTier,
 } from "@ptit/shared";
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/icons";
 import { getKpiData } from "@/lib/api";
 import { formatUpdatedAt } from "@/lib/format";
+import { buildHeadline } from "@/lib/headline";
 
 /**
  * Render động, nhưng dữ liệu vẫn được cache 5 phút ở tầng `fetch`.
@@ -99,7 +101,11 @@ export default async function TrangChu() {
     glyph: READINESS_GLYPH[readiness],
   }));
 
-  const searchKpi = cascade.kpis.find((kpi) => kpi.key === "share_of_search");
+  // Khối dẫn dắt so với mức cần đạt của ĐÚNG chỉ số mà chuỗi đang đo: số Wikipedia
+  // phải so với mục tiêu thị phần chú ý, không phải mục tiêu thị phần tìm kiếm.
+  const searchKpi = cascade.kpis.find(
+    (kpi) => kpi.key === SHARE_MEASURES[shareOfSearch.measure].kpiKey,
+  );
 
   // Trọng tâm kỳ này lên đầu mỗi cột; phần còn lại giữ nguyên thứ tự khai báo.
   const objectivesOfTier = (tier: ObjectiveTier) =>
@@ -113,6 +119,7 @@ export default async function TrangChu() {
         {/* Dải bối cảnh mang nhận diện Học viện: kỳ báo cáo, thời điểm cập nhật,
             nguồn dữ liệu đang dùng. */}
         <HeroBand
+          headline={buildHeadline(shareOfSearch, cascade)}
           period={
             <>
               <IconClock className="h-3.5 w-3.5" />
@@ -157,9 +164,11 @@ export default async function TrangChu() {
         />
 
         {/* 1 · Hệ thống đang đo được tới đâu. */}
+        {/* Hàng số liệu nổi đè lên mép dưới dải đỏ — lề âm bằng đúng phần đệm dưới
+            của dải, nên hai khối luôn ăn khớp dù dải cao bao nhiêu. */}
         <section
           aria-label="Tổng quan mức độ đo được"
-          className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4"
+          className="relative z-10 mx-3 -mt-14 mb-5 grid grid-cols-2 gap-3 sm:mx-5 lg:grid-cols-4 [&>article]:shadow-lg [&>article]:shadow-brand-deep/10"
         >
           <SummaryTile
             hint={

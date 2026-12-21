@@ -3,6 +3,8 @@ import { formatPercent } from "@/lib/format";
 
 interface BrandRankBarsProps {
   rows: BrandRank[];
+  /** Tên khái niệm đang xếp hạng, ví dụ "Thị phần chú ý". */
+  caption: string;
 }
 
 /**
@@ -16,16 +18,19 @@ interface BrandRankBarsProps {
  * tăng KHÔNG phải tin tốt cho Học viện — tô xanh cho một đối thủ đang đi lên là nói
  * ngược ý nghĩa, nên phần đó để nguyên màu chữ và chỉ giữ mũi tên chỉ chiều.
  */
-export function BrandRankBars({ rows }: BrandRankBarsProps) {
+export function BrandRankBars({ rows, caption }: BrandRankBarsProps) {
   const max = Math.max(...rows.map((row) => row.sharePct), 1);
 
   return (
     <table className="w-full text-xs">
       <caption className="sr-only">
-        Thị phần tìm kiếm tuần gần nhất theo trường, xếp giảm dần
+        {caption} tuần gần nhất theo trường, xếp giảm dần
       </caption>
       <thead>
         <tr className="text-[10px] tracking-wide text-ink-muted uppercase">
+          <th className="w-8 pb-1.5 text-left font-medium" scope="col">
+            <span className="sr-only">Hạng</span>
+          </th>
           <th className="pb-1.5 text-left font-medium" scope="col">
             Trường
           </th>
@@ -38,9 +43,20 @@ export function BrandRankBars({ rows }: BrandRankBarsProps) {
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <tr key={row.brand.key}>
-            <td className="w-1/2 py-1 pr-3">
+            <td className="py-1.5 align-top">
+              <span
+                className={`grid h-6 w-6 place-items-center rounded-md text-[11px] font-bold tabular-nums ${
+                  row.brand.isUs
+                    ? "bg-brand text-on-brand"
+                    : "bg-surface-inset text-ink-secondary"
+                }`}
+              >
+                {index + 1}
+              </span>
+            </td>
+            <td className="w-1/2 py-1.5 pr-3">
               <p
                 className={`mb-1 truncate ${
                   row.brand.isUs
@@ -67,10 +83,10 @@ export function BrandRankBars({ rows }: BrandRankBarsProps) {
                 }}
               />
             </td>
-            <td className="py-1 pr-3 text-right align-top text-ink tabular-nums">
+            <td className="py-1.5 pr-3 text-right align-top text-ink tabular-nums">
               {formatPercent(row.sharePct, 1)}
             </td>
-            <td className="py-1 text-right align-top tabular-nums">
+            <td className="py-1.5 text-right align-top tabular-nums">
               {row.deltaPoints === null ? (
                 <span className="text-ink-muted">—</span>
               ) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ShareOfSearchResponse } from "@ptit/shared";
+import { SHARE_MEASURES, type ShareOfSearchResponse } from "@ptit/shared";
 import type { EChartsOption } from "echarts";
 import { useChartTokens } from "@/lib/chart-tokens";
 import { formatDayMonth, formatPercent } from "@/lib/format";
@@ -133,7 +133,7 @@ export function ShareOfSearchChart({ data }: ShareOfSearchChartProps) {
       <EChart
         option={option}
         height={280}
-        ariaLabel="Biểu đồ đường thị phần tìm kiếm theo tuần của Học viện so với nhóm trường đối sánh"
+        ariaLabel={`Biểu đồ đường ${SHARE_MEASURES[data.measure].noun} theo tuần của Học viện so với nhóm trường đối sánh`}
       />
     </div>
   );

@@ -47,6 +47,38 @@ export const BrandRankSchema = z.object({
 });
 export type BrandRank = z.infer<typeof BrandRankSchema>;
 
+/**
+ * Chuỗi tỷ trọng này đang ĐO cái gì.
+ *
+ * Cùng một hình dạng dữ liệu nhưng hai khái niệm khác nhau theo khung IBMC (quy tắc 4,
+ * "nói đúng mức nhận biết đang đo"):
+ *   - `search`    — thị phần tìm kiếm (Google Trends): nhận biết tự nhiên đã thành hành vi.
+ *   - `attention` — thị phần chú ý (lượt xem Wikipedia): mức độ chú ý, KHÔNG phải nhận biết.
+ *
+ * Google chặn Trends nên kho thật hiện chỉ có `attention`. Trước khi có trường này,
+ * giao diện gọi số Wikipedia là "thị phần tìm kiếm" và so nó với mức cần đạt của chỉ
+ * số tìm kiếm — vừa sai tên, vừa so lệch nguồn. Giao diện đọc nhãn và khoá chỉ số
+ * tương ứng từ `SHARE_MEASURES`, không tự đoán.
+ */
+export const ShareMeasureSchema = z.enum(["search", "attention"]);
+export type ShareMeasure = z.infer<typeof ShareMeasureSchema>;
+
+export const SHARE_MEASURES: Record<
+  ShareMeasure,
+  { label: string; noun: string; kpiKey: string }
+> = {
+  search: {
+    label: "Thị phần tìm kiếm",
+    noun: "thị phần tìm kiếm",
+    kpiKey: "share_of_search",
+  },
+  attention: {
+    label: "Thị phần chú ý",
+    noun: "thị phần chú ý (lượt xem Wikipedia)",
+    kpiKey: "attention_share",
+  },
+};
+
 /** Sai số cho phép khi cộng tỷ trọng các thương hiệu trong một tuần. */
 const SHARE_SUM_TOLERANCE = 0.5;
 
@@ -59,6 +91,7 @@ export const ShareOfSearchResponseSchema = z
     series: z.array(ShareOfSearchSeriesSchema).min(2),
     /** Xếp hạng tuần gần nhất, giảm dần theo tỷ trọng. */
     latest: z.array(BrandRankSchema).min(2),
+    measure: ShareMeasureSchema,
     provenance: DataProvenanceSchema,
   })
   .superRefine((data, ctx) => {

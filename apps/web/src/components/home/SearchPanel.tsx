@@ -1,5 +1,6 @@
 import {
   completionRatio,
+  SHARE_MEASURES,
   type CascadeKpi,
   type ShareOfSearchResponse,
 } from "@ptit/shared";
@@ -47,22 +48,30 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
   // Hạng trong nhóm đối sánh — cùng nguồn với con số lớn và với đường biểu đồ, nên
   // đặt cạnh nhau không sinh ra phép so lệch nguồn.
   const rankIndex = data.latest.findIndex((row) => row.brand.isUs);
+  const measure = SHARE_MEASURES[data.measure];
   const rank = rankIndex === -1 ? null : rankIndex + 1;
 
   return (
     <Panel
       bodyClassName="grid gap-5 p-4 lg:grid-cols-[13rem_minmax(0,1fr)]"
-      footer={<BrandRankBars rows={data.latest} />}
+      footer={<BrandRankBars caption={measure.label} rows={data.latest} />}
       hint={
-        <InfoHint align="left" label="Về chỉ số thị phần tìm kiếm">
+        <InfoHint align="left" label={`Về chỉ số ${measure.noun}`}>
+          {data.measure === "search" ? (
+            <p className="mb-2">
+              Tỷ trọng mức độ quan tâm tìm kiếm dành cho Học viện trong nhóm sáu
+              trường đối sánh, tính theo tuần.
+            </p>
+          ) : (
+            <p className="mb-2">
+              Tỷ trọng lượt xem trang Wikipedia của Học viện trong nhóm sáu trường
+              đối sánh, tính theo tuần. Đây là mức độ chú ý, không phải nhận biết:
+              người tra cứu là người đã biết tên trường.
+            </p>
+          )}
           <p className="mb-2">
-            Tỷ trọng mức độ quan tâm tìm kiếm dành cho Học viện trong nhóm sáu
-            trường đối sánh, tính theo tuần.
-          </p>
-          <p className="mb-2">
-            Đây là tín hiệu sớm: thị phần tìm kiếm đổi theo tuần, còn kết quả tuyển
-            sinh mỗi năm mới có một lần. Giảm ở đây hôm nay là hụt nhập học của mùa
-            sau.
+            Đây là tín hiệu sớm: chỉ số này đổi theo tuần, còn kết quả tuyển sinh mỗi
+            năm mới có một lần.
           </p>
           <p className="text-[11px] text-ink-muted">
             Xuất xứ: {data.provenance.label}
@@ -72,7 +81,7 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
       className={className}
       icon={IconSearch}
       meta={data.period.label}
-      title="Thị phần tìm kiếm"
+      title={measure.label}
     >
       <div>
         <p className="text-[11px] font-medium text-ink-muted">
@@ -125,7 +134,7 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
             {ratio !== null && status !== null ? (
               <>
                 <Meter
-                  ariaLabel={`Đạt ${Math.round(ratio * 100)}% mục tiêu thị phần tìm kiếm`}
+                  ariaLabel={`Đạt ${Math.round(ratio * 100)}% mục tiêu ${measure.noun}`}
                   color={status.color}
                   ratio={ratio}
                   size="md"

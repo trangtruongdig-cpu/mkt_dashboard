@@ -18,7 +18,7 @@ import {
   type IconProps,
 } from "@/components/ui/icons";
 
-interface NavItem {
+export interface NavItem {
   href: string;
   label: string;
   icon: ComponentType<IconProps>;
@@ -35,7 +35,7 @@ interface NavItem {
  * Hai mục cuối là một cặp và vì thế đứng cạnh nhau: "Dữ liệu" trả lời con số đến từ
  * đâu, "Lý thuyết" trả lời mục tiêu đến từ đâu. Hội đồng nghiệm thu sẽ hỏi cả hai.
  */
-const NAV_DOC: readonly NavItem[] = [
+export const NAV_DOC: readonly NavItem[] = [
   { href: "/", label: "Tổng quan", icon: IconGauge },
   { href: "/muc-tieu", label: "Mục tiêu", icon: IconLayers },
   { href: "/doi-sanh", label: "Đối sánh", icon: IconGitCompare },
@@ -54,7 +54,7 @@ const NAV_DOC: readonly NavItem[] = [
  * một liên kết nằm giữa thân trang `/kenh`. Viết xong một trang mà không ai mở được
  * thì chẳng khác gì chưa viết.
  */
-const NAV_CONG_CU: readonly NavItem[] = [
+export const NAV_CONG_CU: readonly NavItem[] = [
   { href: "/utm", label: "UTM", icon: IconTag },
   { href: "/ket-noi", label: "Kết nối", icon: IconPlug },
   { href: "/quan-tri", label: "Quản trị", icon: IconShield },
@@ -62,7 +62,8 @@ const NAV_CONG_CU: readonly NavItem[] = [
 
 
 /**
- * Thanh điều hướng trên cùng.
+ * Thanh điều hướng trên cùng — CHỈ cho màn hình dưới 1024px. Từ 1024px trở lên
+ * `AppSidebar` thay chỗ nó.
  *
  * Điều hướng bằng hình + nhãn ngắn thay cho danh sách liên kết gạch chân: ở màn hình
  * hẹp nhãn tự ẩn, chỉ còn hình, nên thanh không bao giờ xuống dòng. Nhãn vẫn nằm
@@ -72,7 +73,7 @@ export function TopBar() {
   const active = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-t-[3px] border-b border-t-brand border-b-hairline bg-surface/90 backdrop-blur">
+    <header className="sticky top-0 z-40 lg:hidden border-t-[3px] border-b border-t-brand border-b-hairline bg-surface/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-[92rem] items-center gap-3 px-4 py-2.5 sm:px-6">
         <Link className="flex min-w-0 shrink-0 items-center gap-2.5 max-[1399px]:shrink" href="/">
           {/* Nền tối thì đỏ chìm hẳn, nên đổi sang biểu tượng trắng trên nền đỏ. */}
