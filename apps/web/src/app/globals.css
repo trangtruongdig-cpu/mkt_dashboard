@@ -42,6 +42,8 @@
   --brand: #c8201a;
   --brand-ink: #b31b15;
   --brand-line: #c8201a;
+  /* Đầu thẫm của dải đầu trang chủ; chữ trắng trên nó đạt trên 9:1. */
+  --brand-deep: #8a1510;
   --on-brand: #ffffff;
 
   /*
@@ -100,6 +102,7 @@
     --brand: #c8201a;
     --brand-ink: #ff8a7e;
     --brand-line: #ec4b3f;
+    --brand-deep: #6e110d;
     --on-brand: #ffffff;
 
     --series-us: #ec4b3f;
@@ -136,6 +139,7 @@
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-brand-line: var(--brand-line);
+  --color-brand-deep: var(--brand-deep);
   --color-series-us: var(--series-us);
   --color-on-brand: var(--on-brand);
 
@@ -156,7 +160,7 @@
   --color-delta-good: var(--delta-good);
   --color-delta-bad: var(--delta-bad);
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-brand), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -180,6 +184,16 @@ summary::-webkit-details-marker {
 body {
   background: var(--plane);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Tiêu đề trang mang một vạch đỏ thương hiệu bên trái. Đặt ở đây một lần thay vì sửa
+ * mười một trang: mỗi trang tự dựng phần đầu theo bố cục riêng, nhưng trang nào cũng
+ * có đúng một <h1>. Dải đỏ đầu trang chủ đã là nền đỏ nên được trừ ra.
+ */
+h1:not([data-brand-band] h1) {
+  border-left: 4px solid var(--brand-line);
+  padding-left: 0.625rem;
 }

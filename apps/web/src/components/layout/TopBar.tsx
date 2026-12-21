@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
@@ -71,26 +72,41 @@ export function TopBar() {
   const active = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-surface/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-t-[3px] border-b border-t-brand border-b-hairline bg-surface/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-[92rem] items-center gap-3 px-4 py-2.5 sm:px-6">
-        <Link className="flex min-w-0 items-center gap-2.5" href="/">
-          <span
-            aria-hidden="true"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-[9px] font-bold tracking-tight text-white"
-          >
-            PTIT
-          </span>
+        <Link className="flex min-w-0 shrink-0 items-center gap-2.5 max-[1399px]:shrink" href="/">
+          {/* Nền tối thì đỏ chìm hẳn, nên đổi sang biểu tượng trắng trên nền đỏ. */}
+          <Image
+            alt="Logo PTIT"
+            className="h-9 w-9 shrink-0 dark:hidden"
+            height={147}
+            priority
+            src="/brand/ptit-bieu-tuong.png"
+            width={147}
+          />
+          <Image
+            alt="Logo PTIT"
+            className="hidden h-9 w-9 shrink-0 rounded-md bg-brand dark:block"
+            height={147}
+            priority
+            src="/brand/ptit-bieu-tuong-trang.png"
+            width={147}
+          />
           <span className="min-w-0">
             <span className="block truncate text-[13px] leading-tight font-semibold text-ink">
               Bảng điều khiển Marketing số &amp; Thương hiệu
             </span>
-            <span className="hidden truncate text-[11px] leading-tight text-ink-muted sm:block">
+            <span className="hidden truncate text-[11px] leading-tight font-medium text-brand-ink sm:block">
               Học viện Công nghệ Bưu chính Viễn thông
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Khu vực chính" className="ml-auto flex items-center gap-0.5">
+        {/* Màn hình hẹp: thanh tự cuộn ngang bên trong, KHÔNG đẩy cả trang tràn ngang. */}
+        <nav
+          aria-label="Khu vực chính"
+          className="ml-auto flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]"
+        >
           {NAV_DOC.map((item) => (
             <NavLink active={active} item={item} key={item.href} />
           ))}
@@ -138,10 +154,10 @@ function NavLink({ item, active }: NavLinkProps) {
   return (
     <Link
       aria-current={isActive ? "page" : undefined}
-      className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+      className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
         isActive
-          ? "bg-surface-inset text-ink"
-          : "text-ink-secondary hover:bg-surface-inset hover:text-ink"
+          ? "bg-brand-line/10 text-brand-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:rounded-full after:bg-brand-line"
+          : "text-ink-secondary hover:bg-surface-inset hover:text-brand-ink"
       }`}
       href={item.href}
       title={item.label}

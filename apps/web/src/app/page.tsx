@@ -7,6 +7,7 @@ import {
   type ObjectiveTier,
 } from "@ptit/shared";
 import { DistributionBar } from "@/components/home/DistributionBar";
+import { HeroBand } from "@/components/home/HeroBand";
 import { ObjectiveTile } from "@/components/home/ObjectiveTile";
 import { Panel } from "@/components/home/Panel";
 import { SearchPanel } from "@/components/home/SearchPanel";
@@ -109,18 +110,20 @@ export default async function TrangChu() {
   return (
     <>
       <main className="mx-auto w-full max-w-[92rem] flex-1 px-4 py-5 sm:px-6">
-        {/* Dải bối cảnh: kỳ báo cáo, thời điểm cập nhật, nguồn dữ liệu đang dùng. */}
-        <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
-          <span className="flex items-center gap-1.5 text-ink-secondary">
-            <IconClock className="h-3.5 w-3.5 text-ink-muted" />
-            {cascade.period.label}
-          </span>
-          <span className="text-ink-muted">
-            Cập nhật {formatUpdatedAt(cascade.updatedAt)}
-          </span>
-
+        {/* Dải bối cảnh mang nhận diện Học viện: kỳ báo cáo, thời điểm cập nhật,
+            nguồn dữ liệu đang dùng. */}
+        <HeroBand
+          period={
+            <>
+              <IconClock className="h-3.5 w-3.5" />
+              {cascade.period.label}
+              <span aria-hidden="true">·</span>
+              Cập nhật {formatUpdatedAt(cascade.updatedAt)}
+            </>
+          }
+          source={
           <span
-            className="ml-auto flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-2.5 py-1"
+            className="flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm"
             role="status"
           >
             <span
@@ -150,7 +153,8 @@ export default async function TrangChu() {
               )}
             </InfoHint>
           </span>
-        </div>
+          }
+        />
 
         {/* 1 · Hệ thống đang đo được tới đâu. */}
         <section
@@ -295,7 +299,7 @@ export default async function TrangChu() {
                         <span className="sr-only">Suy ra từ tầng trước</span>
                       </span>
                     )}
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-surface-inset text-ink-secondary">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-brand text-on-brand">
                       <TierIcon className="h-3.5 w-3.5" />
                     </span>
                     <h3 className="text-[11px] font-semibold tracking-wide text-ink uppercase">

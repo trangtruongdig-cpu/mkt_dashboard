@@ -40,7 +40,7 @@ export function Panel({
     >
       <header className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          {Icon ? <Icon className="h-4 w-4 shrink-0 text-ink-muted" /> : null}
+          {Icon ? <Icon className="h-4 w-4 shrink-0 text-brand-ink" /> : null}
           <h2 className="truncate text-[13px] font-semibold text-ink">{title}</h2>
           {hint}
         </div>

@@ -91,7 +91,7 @@ export default async function TrangLangNghe({ searchParams }: TrangProps) {
   return (
     <div className="mx-auto w-full max-w-4xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
       <header className="mb-6">
-        <p className="text-xs font-medium tracking-wide text-ink-muted uppercase">
+        <p className="text-xs font-semibold tracking-wide text-brand-ink uppercase">
           Học viện Công nghệ Bưu chính Viễn thông
         </p>
         <h1 className="mt-1 text-xl font-semibold text-ink sm:text-2xl">

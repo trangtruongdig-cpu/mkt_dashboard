@@ -52,7 +52,7 @@ export function SummaryTile({
             className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
               accent
                 ? "bg-brand-line/10 text-brand-ink"
-                : "bg-surface-inset text-ink-secondary"
+                : "bg-brand-line/10 text-brand-ink"
             }`}
           >
             <Icon className="h-4 w-4" />
