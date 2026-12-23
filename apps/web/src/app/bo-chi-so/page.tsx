@@ -17,6 +17,10 @@ import {
 } from "@ptit/shared";
 import Link from "next/link";
 import { z } from "zod";
+import { ChannelGrid } from "@/components/catalog/ChannelGrid";
+import { IndicatorChip } from "@/components/catalog/IndicatorChip";
+import { IndicatorDetail } from "@/components/catalog/IndicatorDetail";
+import { JourneyFunnel } from "@/components/catalog/JourneyFunnel";
 import { AVAILABILITY_GLYPH } from "@/components/kpi/glyphs";
 import { getKpiData } from "@/lib/api";
 import { formatMetric } from "@/lib/format";
@@ -27,6 +31,8 @@ export const dynamic = "force-dynamic";
 const BoLocSchema = z.object({
   tt: IndicatorAvailabilitySchema.optional().catch(undefined),
   kenh: PilotChannelSchema.optional().catch(undefined),
+  /** Mã chỉ số đang mở trong khung chi tiết. Mã lạ thì coi như chưa chọn. */
+  ma: z.string().regex(/^[WSBCX]\d{2}$/).optional().catch(undefined),
 });
 
 interface TrangProps {
@@ -36,12 +42,18 @@ interface TrangProps {
 const KENH = PilotChannelSchema.options;
 const TRANG_THAI = IndicatorAvailabilitySchema.options;
 
-function duongDan(tt?: IndicatorAvailability, kenh?: PilotChannel) {
+function duongDan(
+  tt?: IndicatorAvailability,
+  kenh?: PilotChannel,
+  ma?: string,
+  neo = "#ma-tran",
+) {
   const q = new URLSearchParams();
   if (tt) q.set("tt", tt);
   if (kenh) q.set("kenh", kenh);
+  if (ma) q.set("ma", ma);
   const s = q.toString();
-  return s ? `/bo-chi-so?${s}#ma-tran` : "/bo-chi-so#ma-tran";
+  return `/bo-chi-so${s ? `?${s}` : ""}${neo}`;
 }
 
 /**
@@ -61,11 +73,17 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
   const boLoc = BoLocSchema.parse({
     tt: typeof thamSo.tt === "string" ? thamSo.tt : undefined,
     kenh: typeof thamSo.kenh === "string" ? thamSo.kenh : undefined,
+    ma: typeof thamSo.ma === "string" ? thamSo.ma : undefined,
   });
 
   const catalog = buildIndicatorCatalog();
   const { cascade, source } = await getKpiData();
   const kpiByKey = new Map(cascade.kpis.map((k) => [k.key, k]));
+
+  const dangChon = catalog.find((r) => r.code === boLoc.ma) ?? null;
+  // Bấm một mã giữ nguyên bộ lọc đang có; không nhảy trang, khung chi tiết tự cập nhật.
+  const hrefFor = (code: string) =>
+    duongDan(boLoc.tt, boLoc.kenh, code === dangChon?.code ? undefined : code, "");
 
   const dem = (tt: IndicatorAvailability) =>
     catalog.filter((r) => r.status.availability === tt).length;
@@ -148,9 +166,28 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
         })}
       </section>
 
+      {/* 2 · Phễu và ma trận lưới, bấm mã nào thì khung bên phải hiện trạng thái mã đó. */}
+      <section className="mb-5 grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="space-y-3">
+          <JourneyFunnel catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
+          <ChannelGrid catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
+        </div>
+        {/* Điện thoại: đã chọn mã thì đưa khung lên trên phễu để không phải cuộn tìm. */}
+        <div className={`lg:sticky lg:top-4 ${dangChon ? "order-first lg:order-none" : ""}`}>
+          <IndicatorDetail
+            closeHref={duongDan(boLoc.tt, boLoc.kenh, undefined, "")}
+            demo={source === "demo"}
+            kpi={dangChon?.status.kpiKey ? kpiByKey.get(dangChon.status.kpiKey) : undefined}
+            row={dangChon}
+          />
+        </div>
+      </section>
+
       <section className="mb-5 grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <MaTranGiaiDoan catalog={catalog} />
-        <ViecCanLam nhom={theoDauMoi} />
+        <ViecCanLam
+          hrefFor={(code) => duongDan(boLoc.tt, boLoc.kenh, code, "#chi-tiet")}
+          nhom={theoDauMoi} selected={dangChon?.code ?? null} />
       </section>
 
       {/* 3 · Ma trận chính. */}
@@ -162,7 +199,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
         <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-hairline px-4 py-3">
           <div>
             <h2 className="text-[15px] font-semibold text-ink" id="ma-tran-tieu-de">
-              Ma trận chỉ số × kênh thí điểm
+              Danh sách đầy đủ 68 chỉ số
             </h2>
             <p className="text-xs text-ink-muted">
               Đang hiện {hienThi.length} / {catalog.length} chỉ số
@@ -385,8 +422,12 @@ function MaTranGiaiDoan({ catalog }: { catalog: IndicatorCatalogRow[] }) {
 /** Khối "chưa có thì lấy ở đâu": gom chỉ số chưa khai thác theo người phải làm. */
 function ViecCanLam({
   nhom,
+  hrefFor,
+  selected,
 }: {
   nhom: { provider: z.infer<typeof DataProviderSchema>; rows: IndicatorCatalogRow[] }[];
+  hrefFor: (code: string) => string;
+  selected: string | null;
 }) {
   return (
     <section className="rounded-xl border border-hairline bg-surface shadow-sm">
@@ -411,14 +452,12 @@ function ViecCanLam({
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {g.rows.map((r) => (
-                <a
-                  className="rounded border border-hairline bg-surface-inset px-1.5 py-0.5 font-mono text-[11px] text-ink-secondary hover:border-brand-line hover:text-brand-ink"
-                  href={`#chi-so-${r.code}`}
+                <IndicatorChip
+                  href={hrefFor(r.code)}
                   key={r.code}
-                  title={r.name}
-                >
-                  {r.code}
-                </a>
+                  row={r}
+                  selected={selected === r.code}
+                />
               ))}
             </div>
           </li>
