@@ -13,6 +13,7 @@ import {
   type CascadeKpi,
   type IndicatorAvailability,
   type IndicatorCatalogRow,
+  type Objective,
   type PilotChannel,
 } from "@ptit/shared";
 import Link from "next/link";
@@ -24,6 +25,7 @@ import { JourneyFunnel } from "@/components/catalog/JourneyFunnel";
 import { AVAILABILITY_GLYPH } from "@/components/kpi/glyphs";
 import { getKpiData } from "@/lib/api";
 import { formatMetric } from "@/lib/format";
+import { objectiveLabel } from "@/lib/objective-label";
 
 export const dynamic = "force-dynamic";
 
@@ -79,6 +81,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
   const catalog = buildIndicatorCatalog();
   const { cascade, source } = await getKpiData();
   const kpiByKey = new Map(cascade.kpis.map((k) => [k.key, k]));
+  const objectiveByKey = new Map(cascade.objectives.map((o) => [o.key, o]));
 
   const dangChon = catalog.find((r) => r.code === boLoc.ma) ?? null;
   // Bấm một mã giữ nguyên bộ lọc đang có; không nhảy trang, khung chi tiết tự cập nhật.
@@ -184,6 +187,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
             closeHref={duongDan(boLoc.tt, boLoc.kenh, undefined, "")}
             demo={source === "demo"}
             kpi={dangChon.status.kpiKey ? kpiByKey.get(dangChon.status.kpiKey) : undefined}
+            objective={objectiveByKey.get(dangChon.status.objectiveKey)}
             row={dangChon}
           />
         </aside>
@@ -282,6 +286,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
                     <DongChiSo
                       key={r.code}
                       kpi={r.status.kpiKey ? kpiByKey.get(r.status.kpiKey) : undefined}
+                      objective={objectiveByKey.get(r.status.objectiveKey)}
                       row={r}
                     />
                   ))}
@@ -474,7 +479,15 @@ function ViecCanLam({
 }
 
 /** Một dòng của ma trận. Phần đặc tả đầy đủ gấp sau tên chỉ số. */
-function DongChiSo({ row, kpi }: { row: IndicatorCatalogRow; kpi: CascadeKpi | undefined }) {
+function DongChiSo({
+  row,
+  kpi,
+  objective,
+}: {
+  row: IndicatorCatalogRow;
+  kpi: CascadeKpi | undefined;
+  objective: Objective | undefined;
+}) {
   const g = AVAILABILITY_GLYPH[row.status.availability];
   const Icon = g.icon;
   const soDo =
@@ -489,7 +502,14 @@ function DongChiSo({ row, kpi }: { row: IndicatorCatalogRow; kpi: CascadeKpi | u
       </td>
       <td className="w-[19rem] px-3 py-2.5">
         <details>
-          <summary className="font-medium text-ink hover:text-brand-ink">{row.name}</summary>
+          <summary className="font-medium text-ink hover:text-brand-ink">
+            {row.name}
+            {objective ? (
+              <span className="mt-0.5 block text-[11px] font-normal text-brand-ink">
+                → {objectiveLabel(objective)}
+              </span>
+            ) : null}
+          </summary>
           <dl className="mt-1.5 space-y-1 text-[11.5px] leading-snug text-ink-secondary">
             <div>
               <dt className="inline font-semibold text-ink">Định nghĩa: </dt>

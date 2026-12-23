@@ -181,6 +181,11 @@ export const IndicatorStatusSchema = z
     availability: IndicatorAvailabilitySchema,
     /** Chỉ số tương ứng trên bảng điều khiển, nếu có. Nối sang `CascadeKpi.key`. */
     kpiKey: z.string().min(1).nullable(),
+    /**
+     * Mục tiêu IBMC mà chỉ số phục vụ — khoá của `Objective` trên cây mục tiêu. Bắt buộc
+     * với MỌI chỉ số, kể cả chỉ số chưa có trên bảng điều khiển: không tồn tại chỉ số mồ côi.
+     */
+    objectiveKey: z.string().min(1),
     /** Đang lấy từ đâu, hoặc kho đã có gì. Luôn bắt buộc — kể cả "chưa có gì". */
     current: z.string().min(1),
     /** Việc tiếp theo để có số. `null` khi đang khai thác và không còn việc gì. */

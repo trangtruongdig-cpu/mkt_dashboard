@@ -8,14 +8,18 @@ import {
   PILOT_CHANNELS,
   type CascadeKpi,
   type IndicatorCatalogRow,
+  type Objective,
 } from "@ptit/shared";
 import Link from "next/link";
 import { AVAILABILITY_GLYPH } from "@/components/kpi/glyphs";
 import { formatMetric } from "@/lib/format";
+import { objectiveLabel } from "@/lib/objective-label";
 
 interface IndicatorDetailProps {
   row: IndicatorCatalogRow | null;
   kpi: CascadeKpi | undefined;
+  /** Mục tiêu IBMC mà chỉ số phục vụ. */
+  objective: Objective | undefined;
   closeHref: string;
   demo: boolean;
 }
@@ -27,7 +31,7 @@ interface IndicatorDetailProps {
  * còn định nghĩa và công thức là phần tra cứu thêm. Chưa chọn mã nào thì khung hiện
  * chú giải trạng thái, để người đọc biết màu và hình trên phễu nghĩa là gì.
  */
-export function IndicatorDetail({ row, kpi, closeHref, demo }: IndicatorDetailProps) {
+export function IndicatorDetail({ row, kpi, objective, closeHref, demo }: IndicatorDetailProps) {
   if (!row) {
     return (
       <section
@@ -138,6 +142,21 @@ export function IndicatorDetail({ row, kpi, closeHref, demo }: IndicatorDetailPr
           ) : null}
         </dl>
       </div>
+
+      {/* Chỉ số này phục vụ mục tiêu nào — trả lời câu "đo để làm gì". */}
+      {objective ? (
+        <div className="border-b border-hairline px-4 py-3">
+          <p className="text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
+            Phục vụ mục tiêu
+          </p>
+          <p className="mt-0.5 text-[13px] font-semibold text-brand-ink">
+            {objectiveLabel(objective)}
+          </p>
+          <p className="mt-0.5 text-[12.5px] leading-snug text-ink-secondary">
+            {objective.statement}
+          </p>
+        </div>
+      ) : null}
 
       {/* Đặc tả theo báo cáo — phần tra cứu. */}
       <dl className="space-y-2.5 px-4 py-3 text-[12.5px] leading-snug">

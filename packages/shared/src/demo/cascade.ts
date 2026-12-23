@@ -982,7 +982,9 @@ const KPI_SPECS: readonly KpiSpec[] = [
   {
     key: "social_traffic_share",
     label: "Tỷ trọng phiên đến từ mạng xã hội",
-    objectiveKey: "com_awareness",
+    // Đo HÀNH VI truy cập theo kênh, không đo nhận biết — nên thuộc Hiệu quả kênh.
+    // Chuyển từ com_awareness theo đề xuất của báo cáo ngày 08/12/2026, đã duyệt 23/12/2026.
+    objectiveKey: "com_effectiveness",
     tier: "communication",
     value: 10.7,
     unit: "percent",
@@ -1005,7 +1007,8 @@ const KPI_SPECS: readonly KpiSpec[] = [
   {
     key: "ai_assistant_sessions",
     label: "Phiên đến từ trợ lý AI",
-    objectiveKey: "com_awareness",
+    // Như social_traffic_share: lưu lượng theo kênh, thuộc Hiệu quả kênh (duyệt 23/12/2026).
+    objectiveKey: "com_effectiveness",
     tier: "communication",
     value: 2_554,
     unit: "count",
@@ -1834,7 +1837,7 @@ const INTERPRETATIONS: Record<string, KpiInterpretation> = {
   },
   ai_assistant_sessions: {
     positive:
-      "Tăng: trợ lý AI đang nhắc tới Học viện khi thí sinh hỏi về nơi học công nghệ — một mặt trận nhận biết mới, hiện chưa ai trong nhóm đối sánh giữ chỗ.",
+      "Tăng: trợ lý AI đang dẫn thí sinh tới Học viện khi họ hỏi về nơi học công nghệ — một kênh truy cập mới, hiện chưa ai trong nhóm đối sánh giữ chỗ.",
     negative:
       "Đứng yên gần 0 trong khi tổng lưu lượng tăng: nội dung của Học viện không được các mô hình dẫn lại, dần mất chỗ ở lớp tra cứu mới.",
   },

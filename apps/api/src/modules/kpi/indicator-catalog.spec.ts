@@ -81,6 +81,34 @@ describe("Bộ chỉ số Sản phẩm 1", () => {
     expect(sai).toEqual([]);
   });
 
+  it("mọi chỉ số trỏ về một mục tiêu có thật trên cây mục tiêu — không chỉ số mồ côi", () => {
+    const objectives = new Set(buildDemoCascade().objectives.map((o) => o.key));
+    const sai = catalog
+      .filter((r) => !objectives.has(r.status.objectiveKey))
+      .map((r) => `${r.code}→${r.status.objectiveKey}`);
+    expect(sai).toEqual([]);
+  });
+
+  it("chỉ số đã có trên cây mục tiêu được gắn đúng mục tiêu của chính nó trên cây", () => {
+    const objOfKpi = new Map(buildDemoCascade().kpis.map((k) => [k.key, k.objectiveKey]));
+    const lech = catalog
+      .filter(
+        (r) =>
+          r.status.kpiKey !== null &&
+          objOfKpi.get(r.status.kpiKey) !== r.status.objectiveKey,
+      )
+      .map((r) => r.code);
+    expect(lech).toEqual([]);
+  });
+
+  it("chỉ số đo lưu lượng theo kênh (W07, W08) thuộc Hiệu quả kênh, không thuộc Nhận biết", () => {
+    for (const code of ["W07", "W08"]) {
+      expect(catalog.find((r) => r.code === code)?.status.objectiveKey).toBe(
+        "com_effectiveness",
+      );
+    }
+  });
+
   it("không chỉ số ước lượng nào bị ghi là đang khai thác", () => {
     const uocLuong = new Set(
       buildDemoCascade()
