@@ -153,7 +153,10 @@ export default async function TrangMucTieu() {
                                   Chi tiết đằng sau chỉ số của chính mục tiêu này.{" "}
                                   {shareOfSearch.provenance.label}
                                 </p>
-                                <ShareOfSearchChart data={shareOfSearch} />
+                                <ShareOfSearchChart
+                                  data={shareOfSearch}
+                                  measureNoun={SHARE_MEASURES[shareOfSearch.measure].noun}
+                                />
                                 <div className="mt-4">
                                   <BrandRankTable data={shareOfSearch} />
                                 </div>

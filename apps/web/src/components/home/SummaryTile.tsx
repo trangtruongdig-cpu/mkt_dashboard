@@ -51,7 +51,7 @@ export function SummaryTile({
           <span
             className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
               accent
-                ? "bg-brand-line/10 text-brand-ink"
+                ? "bg-brand-line/20 text-brand-ink"
                 : "bg-brand-line/10 text-brand-ink"
             }`}
           >

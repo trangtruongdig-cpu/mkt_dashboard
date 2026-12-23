@@ -24,7 +24,6 @@ export function AppSidebar() {
           alt="Logo PTIT"
           className="h-10 w-10 shrink-0 dark:hidden"
           height={147}
-          priority
           src="/brand/ptit-bieu-tuong.png"
           width={147}
         />
@@ -32,7 +31,6 @@ export function AppSidebar() {
           alt="Logo PTIT"
           className="hidden h-10 w-10 shrink-0 rounded-md bg-brand dark:block"
           height={147}
-          priority
           src="/brand/ptit-bieu-tuong-trang.png"
           width={147}
         />
@@ -50,7 +48,7 @@ export function AppSidebar() {
       <NavGroup active={active} items={NAV_CONG_CU} title="Công cụ & vận hành" />
 
       <p className="mt-auto rounded-lg border border-hairline bg-surface-inset px-3 py-2.5 text-[11px] leading-snug text-ink-secondary">
-        Hệ thống nội bộ của Học viện. Số liệu đọc theo khung mục tiêu ba tầng: kinh
+        Bảng điều khiển của Học viện. Số liệu đọc theo khung mục tiêu ba tầng: kinh
         doanh → marketing → truyền thông.
       </p>
     </aside>

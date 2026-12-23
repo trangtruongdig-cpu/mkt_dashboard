@@ -92,6 +92,11 @@ export const ShareOfSearchResponseSchema = z
     /** Xếp hạng tuần gần nhất, giảm dần theo tỷ trọng. */
     latest: z.array(BrandRankSchema).min(2),
     measure: ShareMeasureSchema,
+    /**
+     * `true` khi chuỗi do bộ giả lập sinh ra (DATA_SOURCE=demo, hoặc kho chưa đọc được).
+     * Giao diện không được rút kết luận về hạng hay xu hướng từ một chuỗi như vậy.
+     */
+    simulated: z.boolean(),
     provenance: DataProvenanceSchema,
   })
   .superRefine((data, ctx) => {

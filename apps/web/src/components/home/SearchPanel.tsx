@@ -53,7 +53,7 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
 
   return (
     <Panel
-      bodyClassName="grid gap-5 p-4 lg:grid-cols-[13rem_minmax(0,1fr)]"
+      bodyClassName="grid gap-5 p-4 xl:grid-cols-[13rem_minmax(0,1fr)]"
       footer={<BrandRankBars caption={measure.label} rows={data.latest} />}
       hint={
         <InfoHint align="left" label={`Về chỉ số ${measure.noun}`}>
@@ -80,7 +80,9 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
       }
       className={className}
       icon={IconSearch}
-      meta={data.period.label}
+      meta={
+        data.simulated ? `${data.period.label} · chuỗi giả lập` : data.period.label
+      }
       title={measure.label}
     >
       <div>
@@ -156,7 +158,7 @@ export function SearchPanel({ data, kpi, className }: SearchPanelProps) {
         )}
       </div>
 
-      <ShareOfSearchChart data={data} />
+      <ShareOfSearchChart data={data} measureNoun={measure.noun} />
     </Panel>
   );
 }

@@ -61,14 +61,14 @@ export function IndicatorDetail({ row, kpi, closeHref, demo }: IndicatorDetailPr
   const g = AVAILABILITY_GLYPH[row.status.availability];
   const Icon = g.icon;
   const soDo =
-    row.status.availability === "dang_khai_thac" && kpi && kpi.value !== null
+    row.status.availability === "dang_khai_thac" && kpi?.measured && kpi.value !== null
       ? formatMetric(kpi.value, kpi.unit)
       : null;
 
   return (
     <section
       aria-labelledby="chi-tiet-ten"
-      className="rounded-xl border border-hairline bg-surface shadow-sm"
+      className="min-h-full bg-surface"
       id="chi-tiet"
     >
       <header className="flex items-start justify-between gap-3 border-b border-hairline px-4 py-3">
@@ -103,7 +103,12 @@ export function IndicatorDetail({ row, kpi, closeHref, demo }: IndicatorDetailPr
           <p className="mt-1.5 text-[12.5px] text-ink-secondary">
             Số đo gần nhất:{" "}
             <span className="text-lg font-bold text-ink tabular-nums">{soDo}</span>
-            {demo ? <span className="ml-1 text-[11px] text-ink-muted">(dữ liệu giả lập)</span> : null}
+          </p>
+        ) : row.status.availability === "dang_khai_thac" ? (
+          <p className="mt-1.5 text-[12px] text-ink-muted">
+            {demo
+              ? "Lần tải này không nối được API nên không hiện số đo."
+              : "Lần tải này chưa có số đo từ kho: API đang chạy dữ liệu giả lập, hoặc nguồn của chỉ số này chưa trả về."}
           </p>
         ) : null}
         <dl className="mt-2 space-y-2 text-[12.5px] leading-snug">

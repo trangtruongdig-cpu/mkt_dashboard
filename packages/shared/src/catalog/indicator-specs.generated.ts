@@ -2,7 +2,8 @@
 //
 // Trích nguyên văn từ báo cáo "Sản phẩm 1 – Bộ chỉ số theo dõi marketing và thương
 // hiệu số của Học viện" (mục 3: đặc tả 68 chỉ số; mục 4: chỉ số theo kênh thí điểm).
-// Khi báo cáo được sửa, sinh lại tệp này rồi để `indicator-catalog.spec.ts` kiểm.
+// Khi báo cáo được sửa, sinh lại bằng packages/shared/scripts/extract_indicator_specs.py
+// (cách chạy ghi ở đầu script) rồi để `indicator-catalog.spec.ts` kiểm.
 // Trạng thái khai thác của từng chỉ số KHÔNG nằm ở đây — xem indicator-status.ts.
 
 import type { IndicatorSpec } from "../schemas/indicator-catalog";

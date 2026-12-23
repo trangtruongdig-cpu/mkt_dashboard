@@ -183,10 +183,18 @@ export async function getKpiData(): Promise<KpiData> {
   }
 
   try {
-    const [cascade, shareOfSearch, danh_sach] = await Promise.all([
+    // Chuỗi thị phần đọc RIÊNG, tự chịu lỗi của nó. Nếu gộp chung một Promise.all thì
+    // một phản hồi lệch hợp đồng (ví dụ API cũ chưa có trường `measure` khi web và API
+    // triển khai lệch nhịp) sẽ kéo cả cây mục tiêu lẫn mức cần đạt đã lưu về giả lập.
+    const [cascade, danh_sach, shareOfSearch] = await Promise.all([
       fetchJson("/api/v1/kpi-cascade", KpiCascadeResponseSchema, 0),
-      fetchJson("/api/v1/share-of-search", ShareOfSearchResponseSchema),
       fetchJson("/api/v1/kpi-targets", KpiTargetOverrideListSchema, 0),
+      fetchJson("/api/v1/share-of-search", ShareOfSearchResponseSchema).catch(
+        (error: unknown) => {
+          console.warn("[kpi] Không đọc được chuỗi thị phần, dùng chuỗi giả lập:", error);
+          return demo.shareOfSearch;
+        },
+      ),
     ]);
     return {
       source: "api",

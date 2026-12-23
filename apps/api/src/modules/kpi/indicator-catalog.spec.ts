@@ -67,6 +67,20 @@ describe("Bộ chỉ số Sản phẩm 1", () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
+  it("chỉ số đang khai thác phải nối với nguồn đã chạy trên cây mục tiêu", () => {
+    const readiness = new Map(
+      buildDemoCascade().kpis.map((k) => [k.key, k.requirement.readiness]),
+    );
+    const sai = catalog
+      .filter((r) => r.status.availability === "dang_khai_thac")
+      .filter((r) => {
+        const m = r.status.kpiKey ? readiness.get(r.status.kpiKey) : undefined;
+        return m !== "connected" && m !== "public_ready";
+      })
+      .map((r) => r.code);
+    expect(sai).toEqual([]);
+  });
+
   it("không chỉ số ước lượng nào bị ghi là đang khai thác", () => {
     const uocLuong = new Set(
       buildDemoCascade()

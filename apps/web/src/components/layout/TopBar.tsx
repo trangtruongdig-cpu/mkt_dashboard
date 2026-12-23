@@ -77,13 +77,14 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-40 lg:hidden border-t-[3px] border-b border-t-brand border-b-hairline bg-surface/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-[92rem] items-center gap-3 px-4 py-2.5 sm:px-6">
-        <Link className="flex min-w-0 shrink-0 items-center gap-2.5 max-[1399px]:shrink" href="/">
+        {/* Khối tên co trước (shrink-[100]), menu chỉ co khi tên đã cắt hết chữ — để các
+            biểu tượng menu không bị đẩy khuất khỏi màn hình hẹp. */}
+        <Link className="flex min-w-9 shrink-[100] items-center gap-2.5" href="/">
           {/* Nền tối thì đỏ chìm hẳn, nên đổi sang biểu tượng trắng trên nền đỏ. */}
           <Image
             alt="Logo PTIT"
             className="h-9 w-9 shrink-0 dark:hidden"
             height={147}
-            priority
             src="/brand/ptit-bieu-tuong.png"
             width={147}
           />
@@ -91,7 +92,6 @@ export function TopBar() {
             alt="Logo PTIT"
             className="hidden h-9 w-9 shrink-0 rounded-md bg-brand dark:block"
             height={147}
-            priority
             src="/brand/ptit-bieu-tuong-trang.png"
             width={147}
           />

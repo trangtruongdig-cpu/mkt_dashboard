@@ -32,18 +32,33 @@ export function buildHeadline(
   share: ShareOfSearchResponse,
   cascade: KpiCascadeResponse,
 ): Headline {
-  const offTrack = cascade.kpis.filter((k) => k.status === "off_track").length;
-  const atRisk = cascade.kpis.filter((k) => k.status === "at_risk").length;
+  // Chỉ đếm chỉ số có số ĐO THẬT trong lần trả lời này. Số ước lượng, số nhập tay hay
+  // số giả lập vẫn có trạng thái, nhưng một câu kết luận không được dựa vào chúng.
+  const measured = cascade.kpis.filter((k) => k.measured);
+  const offTrack = measured.filter((k) => k.status === "off_track").length;
+  const atRisk = measured.filter((k) => k.status === "at_risk").length;
   const danhGia =
-    offTrack + atRisk === 0
-      ? "Chưa có chỉ số nào lệch mục tiêu."
-      : `${offTrack} chỉ số đang lệch mục tiêu, ${atRisk} chỉ số cần chú ý.`;
+    measured.length === 0
+      ? "Lần tải này chưa có chỉ số nào được đo từ kho dữ liệu."
+      : offTrack + atRisk === 0
+        ? `Trong ${measured.length} chỉ số đo được, chưa có chỉ số nào lệch mục tiêu.`
+        : `Trong ${measured.length} chỉ số đo được: ${offTrack} đang lệch mục tiêu, ${atRisk} cần chú ý.`;
 
   const n = share.latest.length;
   const viTri = share.latest.findIndex((r) => r.brand.isUs);
   const us = share.series.find((s) => s.brand.isUs);
   const dau = us?.values[0] ?? null;
   const cuoi = us ? (us.values[us.values.length - 1] ?? null) : null;
+
+  // Chuỗi giả lập không có hạng hay xu hướng nào để kết luận.
+  if (share.simulated) {
+    return {
+      lead: "Bảng điều khiển marketing số và thương hiệu",
+      emphasis: null,
+      trail: "",
+      detail: `Đang hiển thị số liệu giả lập, chưa có kết luận về vị trí của Học viện. ${danhGia}`,
+    };
+  }
 
   if (viTri === -1 || n === 0) {
     return {

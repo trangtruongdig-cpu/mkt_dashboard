@@ -167,26 +167,32 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
       </section>
 
       {/* 2 · Phễu và ma trận lưới, bấm mã nào thì khung bên phải hiện trạng thái mã đó. */}
-      <section className="mb-5 grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="space-y-3">
-          <JourneyFunnel catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
-          <ChannelGrid catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
-        </div>
-        {/* Điện thoại: đã chọn mã thì đưa khung lên trên phễu để không phải cuộn tìm. */}
-        <div className={`lg:sticky lg:top-4 ${dangChon ? "order-first lg:order-none" : ""}`}>
+      <section className="mb-5 space-y-4">
+        <JourneyFunnel catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
+        <ChannelGrid catalog={catalog} hrefFor={hrefFor} selected={dangChon?.code ?? null} />
+      </section>
+
+      {/* Khung chi tiết trượt ra từ cạnh phải, đè lên trang thay vì chiếm một cột: phễu
+          cần cả bề ngang để đặt thông tin hai bên. Không che toàn trang, nên vẫn bấm
+          được mã khác ngay khi khung đang mở. */}
+      {dangChon ? (
+        <aside
+          aria-label={`Chi tiết chỉ số ${dangChon.code}`}
+          className="fixed inset-y-0 right-0 z-50 w-full max-w-[26rem] overflow-y-auto overscroll-contain border-l border-hairline bg-surface shadow-2xl"
+        >
           <IndicatorDetail
             closeHref={duongDan(boLoc.tt, boLoc.kenh, undefined, "")}
             demo={source === "demo"}
-            kpi={dangChon?.status.kpiKey ? kpiByKey.get(dangChon.status.kpiKey) : undefined}
+            kpi={dangChon.status.kpiKey ? kpiByKey.get(dangChon.status.kpiKey) : undefined}
             row={dangChon}
           />
-        </div>
-      </section>
+        </aside>
+      ) : null}
 
       <section className="mb-5 grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <MaTranGiaiDoan catalog={catalog} />
         <ViecCanLam
-          hrefFor={(code) => duongDan(boLoc.tt, boLoc.kenh, code, "#chi-tiet")}
+          hrefFor={hrefFor}
           nhom={theoDauMoi} selected={dangChon?.code ?? null} />
       </section>
 
@@ -203,7 +209,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
             </h2>
             <p className="text-xs text-ink-muted">
               Đang hiện {hienThi.length} / {catalog.length} chỉ số
-              {source === "demo" ? " · số đo trong cột Trạng thái là dữ liệu giả lập" : ""}
+              {" · chỉ hiện số đo khi giá trị vừa được đọc từ kho dữ liệu"}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -264,7 +270,7 @@ export default async function TrangBoChiSo({ searchParams }: TrangProps) {
                     <th
                       className="px-3 py-2 text-left text-[11px] font-bold tracking-wide text-brand-ink uppercase"
                       colSpan={10}
-                      scope="colgroup"
+                      scope="rowgroup"
                     >
                       {INDICATOR_STAGE_LABELS[stage]}
                       <span className="ml-2 font-medium text-ink-muted normal-case">
@@ -472,7 +478,7 @@ function DongChiSo({ row, kpi }: { row: IndicatorCatalogRow; kpi: CascadeKpi | u
   const g = AVAILABILITY_GLYPH[row.status.availability];
   const Icon = g.icon;
   const soDo =
-    row.status.availability === "dang_khai_thac" && kpi && kpi.value !== null
+    row.status.availability === "dang_khai_thac" && kpi?.measured && kpi.value !== null
       ? formatMetric(kpi.value, kpi.unit)
       : null;
 

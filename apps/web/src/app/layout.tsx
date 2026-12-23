@@ -41,7 +41,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className={`h-full antialiased ${beVietnamPro.variable}`}>
+    <html lang="vi" className={`h-full scroll-pt-16 antialiased lg:scroll-pt-0 ${beVietnamPro.variable}`}>
       <body className="flex min-h-full">
         <AppSidebar />
         <div className="flex min-w-0 flex-1 flex-col">

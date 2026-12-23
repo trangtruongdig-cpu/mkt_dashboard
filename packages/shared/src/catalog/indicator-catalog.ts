@@ -13,9 +13,14 @@ import { INDICATOR_STATUSES } from "./indicator-status";
  * lại) là ma trận đang nói thiếu, nên thà ném lỗi lúc dựng còn hơn hiện một dòng trống.
  */
 export function buildIndicatorCatalog(): IndicatorCatalogRow[] {
-  const statusByCode = new Map(
-    INDICATOR_STATUSES.map((s) => [s.code, IndicatorStatusSchema.parse(s)]),
-  );
+  const statusByCode = new Map<string, ReturnType<typeof IndicatorStatusSchema.parse>>();
+  for (const s of INDICATOR_STATUSES) {
+    // Ghi trùng mã thì Map giữ dòng sau và lặng lẽ bỏ dòng trước — chặn ngay ở đây.
+    if (statusByCode.has(s.code)) {
+      throw new Error(`Trạng thái của ${s.code} được ghi hai lần.`);
+    }
+    statusByCode.set(s.code, IndicatorStatusSchema.parse(s));
+  }
 
   const rows = INDICATOR_SPECS_RAW.map((raw) => {
     const spec = IndicatorSpecSchema.parse(raw);

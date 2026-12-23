@@ -1965,6 +1965,8 @@ function toKpi(spec: KpiSpec): CascadeKpi {
     requirement,
     interpretation,
     estimateBasis: spec.estimateBasis ?? null,
+    // Giá trị trong mã nguồn không bao giờ là số đo — chỉ applyMeasuredValues mới bật cờ này.
+    measured: false,
     status: evaluateStatus(spec.value, spec.target, spec.higherIsBetter),
   };
 }
@@ -2060,6 +2062,7 @@ export function buildDemoShareOfSearch(
     series,
     latest,
     measure: "search",
+    simulated: true,
     provenance: SOURCE_TRENDS,
   };
 }

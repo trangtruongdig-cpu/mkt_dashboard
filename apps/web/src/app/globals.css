@@ -193,7 +193,9 @@ body {
  * mười một trang: mỗi trang tự dựng phần đầu theo bố cục riêng, nhưng trang nào cũng
  * có đúng một <h1>. Dải đỏ đầu trang chủ đã là nền đỏ nên được trừ ra.
  */
-h1:not([data-brand-band] h1) {
-  border-left: 4px solid var(--brand-line);
-  padding-left: 0.625rem;
+@layer base {
+  h1:not([data-brand-band] h1) {
+    border-left: 4px solid var(--brand-line);
+    padding-left: 0.625rem;
+  }
 }

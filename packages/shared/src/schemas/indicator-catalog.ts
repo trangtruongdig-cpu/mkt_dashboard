@@ -196,6 +196,15 @@ export const IndicatorStatusSchema = z
         message: `${s.code}: "đang khai thác" phải chỉ ra chỉ số trên bảng điều khiển.`,
       });
     }
+    // "Có dữ liệu" nghĩa là việc tiếp theo nằm trong tay nhóm dự án. Cần xin hay thu
+    // từ ai khác thì đó là "chưa có".
+    if (s.availability === "co_du_lieu" && s.provider !== "nhom_du_an") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["provider"],
+        message: `${s.code}: "có dữ liệu" phải do nhóm dự án làm tiếp; cần nguồn bên ngoài thì là "chưa có".`,
+      });
+    }
     if (s.availability !== "dang_khai_thac" && (s.provider === null || s.next === null)) {
       ctx.addIssue({
         code: "custom",

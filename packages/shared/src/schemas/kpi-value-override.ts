@@ -50,6 +50,7 @@ export function applyMeasuredValues(
       ...kpi,
       value: do_duoc.value,
       baseline: do_duoc.baseline,
+      measured: true,
       status: evaluateStatus(do_duoc.value, kpi.target, kpi.higherIsBetter),
     };
   });

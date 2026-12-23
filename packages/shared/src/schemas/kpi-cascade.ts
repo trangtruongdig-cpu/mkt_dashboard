@@ -410,6 +410,15 @@ export const CascadeKpiSchema = z
      */
     targetRationale: TargetRationaleSchema.optional(),
     hint: z.string().optional(),
+    /**
+     * `true` khi `value` vừa được đọc từ bảng mart, `false` khi nó là giá trị ghi sẵn
+     * trong mã nguồn (bộ giả lập, số nhập tay, hay nguồn chưa đọc được).
+     *
+     * Mức sẵn sàng `connected` nói NGUỒN đã nối; trường này nói LẦN TRẢ LỜI NÀY có dùng
+     * nguồn đó hay không. Thiếu nó, API chạy DATA_SOURCE=demo hay một nhóm chỉ số đọc
+     * hỏng vẫn đưa số giả lập ra giao diện với dáng vẻ của số đo.
+     */
+    measured: z.boolean().default(false),
   })
   .superRefine((kpi, ctx) => {
     // Trạng thái không được khai bằng tay lệch khỏi quy tắc chung. Đây là chỗ dễ trôi

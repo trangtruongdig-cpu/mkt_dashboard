@@ -1,6 +1,6 @@
 "use client";
 
-import { SHARE_MEASURES, type ShareOfSearchResponse } from "@ptit/shared";
+import type { ShareOfSearchResponse } from "@ptit/shared";
 import type { EChartsOption } from "echarts";
 import { useChartTokens } from "@/lib/chart-tokens";
 import { formatDayMonth, formatPercent } from "@/lib/format";
@@ -8,6 +8,13 @@ import { EChart } from "./EChart";
 
 interface ShareOfSearchChartProps {
   data: ShareOfSearchResponse;
+  /**
+   * Tên khái niệm đang vẽ, ví dụ "thị phần chú ý (lượt xem Wikipedia)". Truyền từ
+   * component server bọc ngoài: đây là client component, và chỉ cần nhập một hằng số
+   * GIÁ TRỊ từ @ptit/shared là kéo cả gói (zod, bộ giả lập, danh mục 68 chỉ số) vào
+   * mã gửi về trình duyệt.
+   */
+  measureNoun: string;
 }
 
 /**
@@ -21,7 +28,7 @@ interface ShareOfSearchChartProps {
  * Đây cũng là lý do chú giải chỉ có hai mục: năm đường xám cùng màu nên liệt kê đủ
  * sáu tên cạnh sáu ô màu giống nhau chỉ làm người đọc rối thêm.
  */
-export function ShareOfSearchChart({ data }: ShareOfSearchChartProps) {
+export function ShareOfSearchChart({ data, measureNoun }: ShareOfSearchChartProps) {
   const tokens = useChartTokens();
 
   const us = data.series.find((s) => s.brand.isUs);
@@ -133,7 +140,7 @@ export function ShareOfSearchChart({ data }: ShareOfSearchChartProps) {
       <EChart
         option={option}
         height={280}
-        ariaLabel={`Biểu đồ đường ${SHARE_MEASURES[data.measure].noun} theo tuần của Học viện so với nhóm trường đối sánh`}
+        ariaLabel={`Biểu đồ đường ${measureNoun} theo tuần của Học viện so với nhóm trường đối sánh`}
       />
     </div>
   );

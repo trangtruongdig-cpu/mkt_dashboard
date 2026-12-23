@@ -164,8 +164,8 @@ export default async function TrangChu() {
         />
 
         {/* 1 · Hệ thống đang đo được tới đâu. */}
-        {/* Hàng số liệu nổi đè lên mép dưới dải đỏ — lề âm bằng đúng phần đệm dưới
-            của dải, nên hai khối luôn ăn khớp dù dải cao bao nhiêu. */}
+        {/* Hàng số liệu nổi đè lên mép dưới dải đỏ: lề âm -mt-14 nhỏ hơn phần đệm dưới
+            pb-20 của dải, nên luôn chừa một dải đỏ mảnh dù dải cao bao nhiêu. */}
         <section
           aria-label="Tổng quan mức độ đo được"
           className="relative z-10 mx-3 -mt-14 mb-5 grid grid-cols-2 gap-3 sm:mx-5 lg:grid-cols-4 [&>article]:shadow-lg [&>article]:shadow-brand-deep/10"
@@ -252,9 +252,9 @@ export default async function TrangChu() {
             Khối thị phần chiếm hai cột: nó có biểu đồ đường và bảng xếp hạng, cần bề
             ngang. Khối sức khoẻ chỉ có hai thanh phân bố nên một cột là đủ. Trước đây
             cả hai cùng chiếm một cột, bỏ trống hẳn cột thứ ba. */}
-        <section className="mb-5 grid gap-3 lg:grid-cols-3">
+        <section className="mb-5 grid gap-3 xl:grid-cols-3">
           <SearchPanel
-            className="lg:col-span-2"
+            className="xl:col-span-2"
             data={shareOfSearch}
             kpi={searchKpi}
           />
