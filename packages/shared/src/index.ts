@@ -18,3 +18,5 @@ export * from "./demo/cascade";
 export * from "./demo/benchmark";
 export * from "./schemas/data-lineage";
 export * from "./demo/lineage";
+export * from "./schemas/indicator-catalog";
+export * from "./catalog/indicator-catalog";

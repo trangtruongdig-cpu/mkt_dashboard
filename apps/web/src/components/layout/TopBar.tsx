@@ -10,6 +10,7 @@ import {
   IconDatabase,
   IconGauge,
   IconGitCompare,
+  IconGrid,
   IconLayers,
   IconMegaphone,
   IconPlug,
@@ -38,6 +39,7 @@ export interface NavItem {
 export const NAV_DOC: readonly NavItem[] = [
   { href: "/", label: "Tổng quan", icon: IconGauge },
   { href: "/muc-tieu", label: "Mục tiêu", icon: IconLayers },
+  { href: "/bo-chi-so", label: "Bộ chỉ số", icon: IconGrid },
   { href: "/doi-sanh", label: "Đối sánh", icon: IconGitCompare },
   { href: "/kenh", label: "Kênh", icon: IconBarChart },
   { href: "/lang-nghe", label: "Lắng nghe", icon: IconMegaphone },

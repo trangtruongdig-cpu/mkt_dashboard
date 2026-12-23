@@ -2,11 +2,13 @@ import {
   COMMUNICATION_GOAL_LABELS,
   DATA_READINESS_LABELS,
   GROWTH_SOURCE_LABELS,
+  INDICATOR_AVAILABILITY_LABELS,
   KPI_STATUS_LABELS,
   OBJECTIVE_TIER_LABELS,
   type CommunicationGoal,
   type DataReadiness,
   type GrowthSource,
+  type IndicatorAvailability,
   type KpiStatus,
   type Objective,
   type ObjectiveTier,
@@ -19,6 +21,7 @@ import {
   IconCheckCircle,
   IconClock,
   IconCode,
+  IconDatabase,
   IconLock,
   IconMegaphone,
   IconMinusCircle,
@@ -112,6 +115,33 @@ export const READINESS_GLYPH: Record<DataReadiness, Glyph> = {
     icon: IconMinusCircle,
     color: "var(--status-none)",
     label: DATA_READINESS_LABELS.not_planned,
+  },
+};
+
+/**
+ * Mức khai thác của một chỉ số trong bộ chỉ số Sản phẩm 1. Mỗi mức một hình riêng,
+ * vì bảng ma trận phải đọc được khi in đen trắng cho hồ sơ nghiệm thu.
+ */
+export const AVAILABILITY_GLYPH: Record<IndicatorAvailability, Glyph> = {
+  dang_khai_thac: {
+    icon: IconCheckCircle,
+    color: "var(--status-good)",
+    label: INDICATOR_AVAILABILITY_LABELS.dang_khai_thac,
+  },
+  co_du_lieu: {
+    icon: IconDatabase,
+    color: "var(--status-warning)",
+    label: INDICATOR_AVAILABILITY_LABELS.co_du_lieu,
+  },
+  chua_co: {
+    icon: IconMinusCircle,
+    color: "var(--status-none)",
+    label: INDICATOR_AVAILABILITY_LABELS.chua_co,
+  },
+  bi_chan: {
+    icon: IconLock,
+    color: "var(--status-bad)",
+    label: INDICATOR_AVAILABILITY_LABELS.bi_chan,
   },
 };
 

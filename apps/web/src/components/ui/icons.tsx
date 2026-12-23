@@ -224,6 +224,18 @@ export function IconDatabase(props: IconProps) {
   );
 }
 
+/** Lưới ô — ma trận bộ chỉ số. */
+export function IconGrid(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect height="7" rx="1.5" width="7" x="3.5" y="3.5" />
+      <rect height="7" rx="1.5" width="7" x="13.5" y="3.5" />
+      <rect height="7" rx="1.5" width="7" x="3.5" y="13.5" />
+      <rect height="7" rx="1.5" width="7" x="13.5" y="13.5" />
+    </BaseIcon>
+  );
+}
+
 // ── Nguồn tăng trưởng và mục tiêu ────────────────────────────────────────────
 
 export function IconTarget(props: IconProps) {
